@@ -30,7 +30,7 @@ public class EspecialidadController {
 		return ResponseEntity.ok(especialidadService.buscarPorId(id));
 	}
 
-	@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
 	@GetMapping("/activas")
 	public ResponseEntity<List<Especialidad>> listarActivas() {
 		return ResponseEntity.ok(especialidadService.listarActivas());
