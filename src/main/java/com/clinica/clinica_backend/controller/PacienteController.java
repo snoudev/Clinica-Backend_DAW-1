@@ -22,7 +22,7 @@ public class PacienteController {
         this.pacienteService = pacienteService;
     }
 
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PostMapping
     public ResponseEntity<PacienteResponse> registrar(
             @Valid @RequestBody PacienteRequest request,
@@ -33,7 +33,7 @@ public class PacienteController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @GetMapping
     public ResponseEntity<List<PacienteResponse>> listar() {
 
@@ -47,14 +47,14 @@ public class PacienteController {
         return ResponseEntity.ok(pacienteService.obtenerPorId(id));
     }
 
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @GetMapping("/dni/{dni}")
     public ResponseEntity<PacienteResponse> buscarPorDni(@PathVariable String dni) {
 
         return ResponseEntity.ok(pacienteService.buscarPorDni(dni));
     }
 
-    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PutMapping("/{id}")
     public ResponseEntity<PacienteResponse> actualizar(
             @PathVariable int id,

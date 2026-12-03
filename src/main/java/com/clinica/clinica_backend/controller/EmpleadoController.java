@@ -36,7 +36,7 @@ public class EmpleadoController {
 		return ResponseEntity.ok(empleadoService.listar());
 	}
 
-	@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'AGENTE_VENTANILLA')")
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
 	@GetMapping("/medicos")
 	public ResponseEntity<List<EmpleadoResponse>> listarMedicos(
 			@RequestParam(required = false) Integer idEspecialidad) {
